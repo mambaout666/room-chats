@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在线聊天室 · 界面预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      font-family: Inter, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+      color: #20312d;
+      background: #edf2ef;
+      --accent: #235745;
+      --muted: #546762;
+      --border: #dce6df;
+    }
+    body { margin: 0; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid #297a62;
+      outline-offset: 3px;
+    }
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 24px;
+    }
+    .page-header, .chat-header, .composer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .page-header { margin-bottom: 18px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: 25px; }
+    h2 { font-size: 17px; }
+    .preview-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 216px minmax(0, 1fr);
+      min-height: 540px;
+      height: min(680px, 78vh);
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 8px 28px #20312d0a;
+    }
+    .rooms {
+      padding: 22px 14px;
+      border-right: 1px solid var(--border);
+      background: #f8faf8;
+    }
+    .rooms h2 {
+      padding: 0 11px 14px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .room-list { display: grid; gap: 5px; }
+    .room {
+      padding: 11px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      white-space: nowrap;
+    }
+    .room:hover { background: #edf2ef; }
+    .room[aria-pressed="true"] {
+      background: #dcece3;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .room-mark {
+      display: inline-block;
+      margin-right: 6px;
+      opacity: .75;
+    }
+    .chat {
+      display: grid;
+      min-width: 0;
+      min-height: 0;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+    .chat-header {
+      padding: 21px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--accent);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .status::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3f8b65;
+      content: "";
+    }
+    .history {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 18px 24px;
+      overflow-y: auto;
+    }
+    .older {
+      align-self: center;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--accent);
+      background: #fff;
+      font-size: 13px;
+    }
+    .older:hover { background: #f4f8f5; }
+    .messages {
+      display: grid;
+      gap: 18px;
+    }
+    .message {
+      display: grid;
+      justify-items: start;
+      gap: 5px;
+    }
+    .message.mine { justify-items: end; }
+    .meta {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .bubble {
+      max-width: min(85%, 460px);
+      padding: 10px 13px;
+      border-radius: 2px 12px 12px;
+      background: #f0f4f1;
+      font-size: 14px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .mine .bubble {
+      border-radius: 12px 2px 12px 12px;
+      background: #dcece3;
+    }
+    .composer {
+      padding: 15px 24px;
+      border-top: 1px solid var(--border);
+    }
+    .composer input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 12px;
+      border: 1px solid #bacac1;
+      border-radius: 8px;
+      color: inherit;
+      background: #fff;
+    }
+    .send {
+      padding: 11px 18px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .send:hover { background: #194636; }
+    @media (max-width: 620px) {
+      .page { padding: 18px 12px; }
+      h1 { font-size: 19px; }
+      .preview-note { font-size: 12px; }
+      .app {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        min-height: 500px;
+        height: calc(100dvh - 72px);
+        border-radius: 12px;
+      }
+      .rooms {
+        padding: 9px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .rooms h2 { padding: 4px 7px; }
+      .room-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .room { padding: 8px 4px; text-align: center; font-size: 13px; }
+      .room-mark { margin-right: 3px; }
+      .chat-header, .history, .composer { padding: 13px; }
+      .send { padding-inline: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>在线聊天室</h1>
+      <p class="preview-note">界面预览 · 消息只在当前页面显示</p>
+    </header>
+    <div class="app">
+      <aside class="rooms" aria-labelledby="rooms-title">
+        <h2 id="rooms-title">房间</h2>
+        <div class="room-list">
+          <button class="room" type="button" data-room="lobby" aria-pressed="true"><span class="room-mark" aria-hidden="true">#</span>大厅</button>
+          <button class="room" type="button" data-room="study" aria-pressed="false"><span class="room-mark" aria-hidden="true">#</span>学习交流</button>
+          <button class="room" type="button" data-room="project" aria-pressed="false"><span class="room-mark" aria-hidden="true">#</span>项目讨论</button>
+        </div>
+      </aside>
+      <section class="chat" aria-labelledby="room-title">
+        <header class="chat-header">
+          <h2 id="room-title">大厅</h2>
+          <span class="status" title="连接状态示例">已连接</span>
+        </header>
+        <div class="history" tabindex="0" aria-label="聊天记录">
+          <button class="older" type="button">加载更早的消息</button>
+          <div class="messages" role="log" aria-label="房间消息"></div>
+        </div>
+        <form class="composer">
+          <input type="text" name="message" placeholder="输入消息" aria-label="输入消息" autocomplete="off">
+          <button class="send" type="submit">发送</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script>
+    const rooms = {
+      lobby: {
+        name: '大厅',
+        older: [{ sender: '小周', time: '14:11', body: '我在大厅里，准备好了。' }],
+        messages: [
+          { sender: '小林', time: '14:20', body: '我在另一个窗口发这句，你看到了吗？' },
+          { sender: '我', time: '14:20', body: '看到了，聊天列表马上就更新了。', mine: true },
+          { sender: '小周', time: '14:22', body: '我刷新了一下，前两条消息还在。' }
+        ]
+      },
+      study: {
+        name: '学习交流',
+        older: [],
+        messages: [
+          { sender: '小陈', time: '14:25', body: '今天先练用 Express 写一个 GET 接口。' },
+          { sender: '小林', time: '14:26', body: '我试完再发一下浏览器里的请求结果。' }
+        ]
+      },
+      project: {
+        name: '项目讨论',
+        older: [],
+        messages: [
+          { sender: '小周', time: '14:30', body: '我准备先做双窗口收发，再接数据库。' }
+        ]
+      }
+    };
+    const roomButtons = document.querySelectorAll('.room');
+    const roomTitle = document.querySelector('#room-title');
+    const history = document.querySelector('.history');
+    const messages = document.querySelector('.messages');
+    const olderButton = document.querySelector('.older');
+    const composer = document.querySelector('.composer');
+    const input = composer.elements.message;
+    const drafts = {};
+    let currentRoom = 'lobby';
+
+    function renderMessage({ sender, time, body, mine }) {
+      const article = document.createElement('article');
+      article.className = mine ? 'message mine' : 'message';
+      const meta = document.createElement('p');
+      meta.className = 'meta';
+      meta.textContent = sender + ' · ' + time;
+      const bubble = document.createElement('p');
+      bubble.className = 'bubble';
+      bubble.textContent = body;
+      article.append(meta, bubble);
+      return article;
+    }
+
+    function showRoom() {
+      const room = rooms[currentRoom];
+      roomTitle.textContent = room.name;
+      olderButton.hidden = room.older.length === 0;
+      messages.replaceChildren(...room.messages.map(renderMessage));
+      history.scrollTop = history.scrollHeight;
+    }
+
+    roomButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        if (button.dataset.room === currentRoom) return;
+        drafts[currentRoom] = input.value;
+        currentRoom = button.dataset.room;
+        input.value = drafts[currentRoom] || '';
+        input.setCustomValidity('');
+        roomButtons.forEach((item) => {
+          item.setAttribute('aria-pressed', String(item === button));
+        });
+        showRoom();
+      });
+    });
+
+    olderButton.addEventListener('click', () => {
+      const room = rooms[currentRoom];
+      room.messages.unshift(...room.older);
+      room.older = [];
+      showRoom();
+      history.scrollTop = 0;
+      history.focus();
+    });
+
+    input.addEventListener('input', () => input.setCustomValidity(''));
+    composer.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const body = input.value.trim();
+      if (body.length === 0 || [...body].length > 500) {
+        input.setCustomValidity('请输入 1–500 个字符。');
+        input.reportValidity();
+        return;
+      }
+      const time = new Date().toLocaleTimeString('zh-CN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      });
+      const message = { sender: '我', time, body, mine: true };
+      rooms[currentRoom].messages.push(message);
+      messages.append(renderMessage(message));
+      history.scrollTop = history.scrollHeight;
+      input.value = '';
+      input.focus();
+    });
+
+    showRoom();
+  </script>
+</body>
+</html>
