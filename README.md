@@ -47,4 +47,3 @@ npm.cmd --prefix frontend run dev
 
 上云时可以继续用单个 FastAPI 进程提供构建后的 Vue 页面，前面接支持 TLS 和 WebSocket 升级的反向代理。到时设置 `ROOM_CHAT_ORIGINS` 为实际 HTTPS 来源、设置 `ROOM_CHAT_SECURE_COOKIE=1`，为 SQLite 准备持久可写目录，并给公开的注册和登录接口加限频。运行数据目录也可以通过 `ROOM_CHAT_DB` 指定数据库文件路径。
 
-[完整设计与面试思路](./设计说明.md)
